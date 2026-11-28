@@ -195,10 +195,12 @@ ARG RUFF_VERSION=x.y.z
 Mark both copies, the descriptor's default and the recipe's `ARG`, with the
 same `depName`: they then move in one PR, and the recipe's version check
 proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
-and the config's own regex managers cover the nixpkgs commit of `nix` and
-`devbox` and the versions the READMEs repeat. A nixpkgs PR moves the commit
-only: carry the Nix and Devbox versions it resolves to into `provides` and
-the recipes' `EXPECTED_*` checks, which fail until you do.
+and the config's own regex managers cover the nixpkgs commit of `nix`,
+`devbox` and `chrome-headless-shell-nix` and the versions the READMEs repeat.
+A nixpkgs PR moves the commit only: carry the Nix and Devbox versions it
+resolves to into `provides` and the recipes' `EXPECTED_*` checks, and the
+browser version into `chrome-headless-shell-nix`'s `version` default; the
+builds fail until you do.
 
 ## License
 
