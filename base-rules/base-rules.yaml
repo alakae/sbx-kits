@@ -96,3 +96,25 @@ capabilities:
         Present the prompt in a fenced code block so the human can copy it directly.
         After presenting it, stop and wait — do not attempt further fixes until the human
         returns with findings.
+
+        ## Dependency Version Constraints
+
+        When adding or changing dependency constraints (`pyproject.toml`,
+        `requirements*.txt`, `setup.cfg`, ...), never add an upper bound.
+        Use a plain lower bound only:
+
+        - Write `pydantic>=2.14`. Do not write `pydantic>=2,<3`,
+          `pydantic~=2.14`, or Poetry's `^2.14` / `~2.14`: caret, tilde
+          and `~=` all imply an upper bound.
+        - Set the lower bound to the version actually tested, usually the
+          one in the lock file.
+        - When a specific version is known to break, exclude only that
+          version (`pypdf>=5,!=6.22.0`) instead of capping the range.
+        - Do not convert existing lower-bound-only constraints to capped ones,
+          and do not add caps "for safety" when upgrading.
+
+        Why: a Python environment holds one version of each package, so
+        upper bounds cause unsolvable conflicts downstream and block
+        security fixes. Breakage usually comes from bugs, not from major
+        versions. The lock file keeps installs reproducible, and tests find
+        bad versions.
