@@ -3,7 +3,7 @@
 # onto any workload that already carries Claude Code. It does not own the
 # launch command, so the base keeps its own entrypoint; the policy still
 # applies because Claude Code's managed settings
-# outrank command-line flags. On the published docker.io/docker/sbx-kit-claude
+# outrank command-line flags. On the published docker.io/sbx/claude
 # image, whose entrypoint is `claude --dangerously-skip-permissions`, the flag
 # is then refused and the session runs in the default (prompting) mode.
 schemaVersion: "3"
@@ -34,7 +34,7 @@ description: >-
 # is refused without a classifier request.
 
 # The policy is only meaningful where Claude Code runs. Any kit providing
-# `claude` satisfies this: the published docker.io/docker/sbx-kit-claude
+# `claude` satisfies this: the published docker.io/sbx/claude
 # image, or this repo's claude-ollama.
 requires: ["claude"]
 

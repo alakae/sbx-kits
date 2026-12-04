@@ -25,7 +25,7 @@ onto.
 
 Composition note: this kit stays on `agent-context@1` on purpose. `sbx`
 v0.49.1 does not accept `agent-context@2` yet, the spec refuses to compose
-@1 with @2, and the published workloads (`docker.io/docker/sbx-kit-claude`,
+@1 with @2, and the published workloads (`docker.io/sbx/claude`,
 `sbx-kit-shell`) declare @1. Every kit in this repo is on @1 for the same
 reason, so they all stack.
 
@@ -38,13 +38,13 @@ reason, so they all stack.
 ## Usage
 
 ```bash
-sbx run docker.io/docker/sbx-kit-claude:2.1.296 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" ~/project
+sbx run docker.io/sbx/claude:2.1.335 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" ~/project
 ```
 
 Stack with other kits:
 
 ```bash
-sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
     ~/project

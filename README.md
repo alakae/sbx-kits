@@ -19,7 +19,7 @@ My default starting point — Claude Code in approval mode with my base rules
 and skills, layered onto the published Claude Code workload:
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=claude-safe-mixin" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
@@ -68,7 +68,7 @@ A workload goes first; mixins compose onto it with `--kit`:
 ```console
 $ sbx run ./junie-local ~/my-project
 $ sbx run ./claude-ollama --kit ./claude-safe-mixin ~/my-project
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" \
     ~/my-project
 ```
@@ -95,7 +95,7 @@ From a local clone, use explicit paths (`./kit`, not `kit`, which `sbx`
 would read as an agent name):
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit ./claude-safe-mixin --kit ./base-rules --kit ./base-skills .
 ```
 
@@ -129,7 +129,7 @@ it, and the published workloads declare @1, which can't be combined with @2.
 | [`sbx`](./sbx) | — | The sbx release (CLI and runtime) from its release tarball, pinned by version |
 
 `claude-safe-mixin` layers onto any workload that already provides `claude`:
-the published `docker.io/docker/sbx-kit-claude` image or this repo's
+the published `docker.io/sbx/claude` image or this repo's
 `claude-ollama`. `claude-ollama` is a workload of its own rather
 than a mixin on the Claude Code workload: composed onto that workload, a
 mixin's allow list merges with the workload's Anthropic hosts, so the sandbox

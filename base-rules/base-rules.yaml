@@ -10,7 +10,7 @@
 #     `directory` (kit-tck: "only explicit profiles may repeat"), so the
 #     three rules are one body with their own headings.
 #   * sbx v0.49.1 rejects @2 outright ("unsupported capability type"), and
-#     the published workloads (docker.io/docker/sbx-kit-claude,
+#     the published workloads (docker.io/sbx/claude,
 #     sbx-kit-shell) declare @1, which the spec forbids composing with @2.
 #     @1 with inline `content:` writes nothing into the workspace either.
 #     Move to @2 once the workloads do.

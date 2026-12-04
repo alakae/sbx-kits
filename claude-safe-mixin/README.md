@@ -9,8 +9,8 @@ ask for it, and makes the managed policy the only source of permission rules.
 ## Usage
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 --kit ./claude-safe-mixin .
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 --kit ./claude-safe-mixin .
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=claude-safe-mixin" ~/my-project
 ```
 
@@ -45,7 +45,7 @@ outrank command-line flags:
   enough: the claude workload pre-accepts workspace trust, so a repository
   that ships `.claude/settings.json` with `"allow": ["Bash"]` gets its Bash
   calls run without approval. Verified on sbx v0.49.1 with
-  `docker.io/docker/sbx-kit-claude:2.1.296`: with the key the same call is
+  `docker.io/sbx/claude:2.1.335`: with the key the same call is
   refused as "needs approval".
 
 The price is that your own allow rules don't apply either, and the approval
