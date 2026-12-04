@@ -102,9 +102,10 @@ $ sbx run docker.io/sbx/claude:2.1.335 \
 `sbx` builds a local or git kit on first use; there is no separate build
 step.
 
-All kits here use `agent-context@1` for the text they add to the agent's
-instructions. `agent-context@2` exists in the spec, but `sbx` v0.49.1 rejects
-it, and the published workloads declare @1, which can't be combined with @2.
+All kits here use `agent-context@2` with `delivery: inline` for the text they
+add to the agent's instructions, so the body goes straight into the agent's own
+instruction file (`sbx` >= 0.55.0). @1 and @2 cannot be composed, so every kit
+here is on @2.
 
 ## Kit index
 
@@ -119,7 +120,7 @@ it, and the published workloads declare @1, which can't be combined with @2.
 
 | Kit | Requires | What it does |
 |---|---|---|
-| [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered via `agent-context@1` (indexed from `~/.claude/CLAUDE.md`; not in the prompt until the agent opens the file) |
+| [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered inline into `~/.claude/CLAUDE.md` via `agent-context@2` |
 | [`base-skills`](./base-skills) | — | My base agent skills (Claude Code, OpenCode), exposed in the agent's own skill directory |
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |

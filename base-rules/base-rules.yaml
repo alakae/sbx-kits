@@ -5,19 +5,11 @@
 # into .claude/rules/, no .gitignore, and no race with the first session. No
 # recipe is needed, since there is nothing to stage into an image.
 #
-# agent-context@1, not @2, and one entry, not three:
-#   * A tool mixin may carry only one agent-context entry without a
-#     `directory` (kit-tck: "only explicit profiles may repeat"), so the
-#     three rules are one body with their own headings.
-#   * sbx v0.49.1 rejects @2 outright ("unsupported capability type"), and
-#     the published workloads (docker.io/sbx/claude,
-#     sbx-kit-shell) declare @1, which the spec forbids composing with @2.
-#     @1 with inline `content:` writes nothing into the workspace either.
-#     Move to @2 once the workloads do.
-#   * Known limitation of @1: the body lands in
-#     ~/.claude/kits-agent-context/base-rules.md behind a lazy index entry
-#     in CLAUDE.md, so it is not in the model's prompt unless the agent
-#     opens the file (verified on KVM, sbx v0.49.1). See the README.
+# agent-context@2 with `delivery: inline` (sbx >= 0.55.0): the body goes
+# directly into CLAUDE.md, so it is in the model's prompt. One entry, not
+# three: a tool mixin may carry only one agent-context entry without a
+# `directory` (kit-tck: "only explicit profiles may repeat"), so the three
+# rules are one body with their own headings.
 schemaVersion: "3"
 kind: mixin
 displayName: Base Rules
@@ -30,9 +22,10 @@ capabilities:
   # A mixin contributing a body only: no `filename`/`directory`, both of
   # which are for a kit placing its own profile file. `name:` is just the
   # optional display label the host UI can show for the request.
-  - type: com.docker.sandbox/agent-context@1
+  - type: com.docker.sandbox/agent-context@2
     name: Base rules
     config:
+      delivery: inline
       content: |
         ## Clarifying Questions
 

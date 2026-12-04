@@ -37,13 +37,11 @@ capabilities:
           - hosts: [cache.nixos.org]
             methods: [GET, HEAD]
 
-  # agent-context@1 with an inline body, not @2. sbx v0.49.1
-  # rejects @2 ("unsupported capability type"), and the published
-  # workloads (docker.io/docker/sbx-kit-shell, sbx-kit-claude) declare @1,
-  # which the spec refuses to compose with @2. Inline `content:` still
-  # means no separate context file to ship.
-  - type: com.docker.sandbox/agent-context@1
+  # agent-context@2 with an inline body, delivered directly into the agent's
+  # instructions (sbx >= 0.55.0).
+  - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       content: |
         # Nix
 

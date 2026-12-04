@@ -97,15 +97,24 @@ capabilities:
               }
             }
 
-  # Body in junie-local-context.md, with an explicit `directory`. With
+  # Inline body, with an explicit `directory`. With
   # `filename` alone the runtime writes the profile beside the workspace (/home/ubuntu/AGENTS.md for a
   # workspace at /home/ubuntu/ws), and Junie never reads it: it reads the
   # project root and its user-level ~/.junie/AGENTS.md. Verified by planting
   # a marker in each candidate path and looking for it in the request Junie
   # sends to the engine — only ~/.junie/AGENTS.md (and the project's own
   # .junie/guidelines.md) reached it.
-  - type: com.docker.sandbox/agent-context@1
+  - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       filename: AGENTS.md
       directory: /home/agent/.junie
-      contentFile: ./junie-local-context.md
+      content: |
+        ## Sandbox environment
+
+        You are running inside a Docker sandbox. This kit allows exactly one host,
+        the local inference engine at http://host.docker.internal:19239, and no
+        cloud LLM provider, package registry or git forge. Other kits added to the
+        sandbox may allow more, so do not assume a request will fail: try it, and if
+        the sandbox blocks it, tell the user which host was refused instead of
+        working around it. The workspace is mounted at its absolute host path.
