@@ -23,14 +23,14 @@ description: Claude Code wired to Ollama Anthropic-compatible API, with configur
 # HOW THE DEFAULT WAS DETERMINED, and how to bump it: Anthropic's installer
 # resolves an omitted target to the `stable` channel, published as a bare
 # version string at `https://downloads.claude.ai/claude-code-releases/stable` —
-# 2.1.308 when this was pinned. Re-read that URL to bump.
+# 2.1.335 when this was pinned. Re-read that URL to bump.
 args:
   version:
     # Channel names (`stable`, `latest`) are rejected even though the installer
     # accepts them: the value is expanded into `provides` below, and
     # `claude-ollama@stable` is not a version. The prerelease tail is
     # constrained to what SPEC-v3 §5.2 admits in a version segment.
-    default: "2.1.308"
+    default: "2.1.335"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'
     description: Claude Code release to install behind the Ollama wrapper
     buildArg: CLAUDE_CODE_VERSION
@@ -175,7 +175,14 @@ capabilities:
           mode: "0755"
           description: Wrapper script that routes Claude Code to the local Ollama instance
 
-  - type: com.docker.sandbox/agent-context@1
+  - type: com.docker.sandbox/agent-context@2
     config:
+      delivery: inline
       filename: CLAUDE.md
-      contentFile: ./claude-ollama-context.md
+      content: |
+        ## Sandbox environment
+
+        You are running inside a Docker sandbox. All model calls are routed to a local
+        Ollama instance on the host (http://host.docker.internal:11434); this kit
+        grants no Anthropic host. The workspace is mounted at its absolute host path.
+        `sudo` is passwordless; use it for package installs.

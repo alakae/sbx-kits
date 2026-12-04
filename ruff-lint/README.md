@@ -6,7 +6,7 @@ user-level `ruff.toml`, so every sandbox starts with the same lint rules.
 ## Usage
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" ~/my-project
+$ sbx run docker.io/sbx/claude:2.1.335 --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" ~/my-project
 ```
 
 The binary comes from Ruff's PyPI musllinux wheel, installed in a build

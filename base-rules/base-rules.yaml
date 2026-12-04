@@ -5,19 +5,11 @@
 # into .claude/rules/, no .gitignore, and no race with the first session. No
 # recipe is needed, since there is nothing to stage into an image.
 #
-# agent-context@1, not @2, and one entry, not three:
-#   * A tool mixin may carry only one agent-context entry without a
-#     `directory` (kit-tck: "only explicit profiles may repeat"), so the
-#     three rules are one body with their own headings.
-#   * sbx v0.49.1 rejects @2 outright ("unsupported capability type"), and
-#     the published workloads (docker.io/docker/sbx-kit-claude,
-#     sbx-kit-shell) declare @1, which the spec forbids composing with @2.
-#     @1 with inline `content:` writes nothing into the workspace either.
-#     Move to @2 once the workloads do.
-#   * Known limitation of @1: the body lands in
-#     ~/.claude/kits-agent-context/base-rules.md behind a lazy index entry
-#     in CLAUDE.md, so it is not in the model's prompt unless the agent
-#     opens the file (verified on KVM, sbx v0.49.1). See the README.
+# agent-context@2 with `delivery: inline` (sbx >= 0.55.0): the body goes
+# directly into CLAUDE.md, so it is in the model's prompt. One entry, not
+# three: a tool mixin may carry only one agent-context entry without a
+# `directory` (kit-tck: "only explicit profiles may repeat"), so the three
+# rules are one body with their own headings.
 schemaVersion: "3"
 kind: mixin
 displayName: Base Rules
@@ -30,9 +22,10 @@ capabilities:
   # A mixin contributing a body only: no `filename`/`directory`, both of
   # which are for a kit placing its own profile file. `name:` is just the
   # optional display label the host UI can show for the request.
-  - type: com.docker.sandbox/agent-context@1
+  - type: com.docker.sandbox/agent-context@2
     name: Base rules
     config:
+      delivery: inline
       content: |
         ## Clarifying Questions
 
@@ -103,3 +96,25 @@ capabilities:
         Present the prompt in a fenced code block so the human can copy it directly.
         After presenting it, stop and wait — do not attempt further fixes until the human
         returns with findings.
+
+        ## Dependency Version Constraints
+
+        When adding or changing dependency constraints (`pyproject.toml`,
+        `requirements*.txt`, `setup.cfg`, ...), never add an upper bound.
+        Use a plain lower bound only:
+
+        - Write `pydantic>=2.14`. Do not write `pydantic>=2,<3`,
+          `pydantic~=2.14`, or Poetry's `^2.14` / `~2.14`: caret, tilde
+          and `~=` all imply an upper bound.
+        - Set the lower bound to the version actually tested, usually the
+          one in the lock file.
+        - When a specific version is known to break, exclude only that
+          version (`pypdf>=5,!=6.22.0`) instead of capping the range.
+        - Do not convert existing lower-bound-only constraints to capped ones,
+          and do not add caps "for safety" when upgrading.
+
+        Why: a Python environment holds one version of each package, so
+        upper bounds cause unsolvable conflicts downstream and block
+        security fixes. Breakage usually comes from bugs, not from major
+        versions. The lock file keeps installs reproducible, and tests find
+        bad versions.

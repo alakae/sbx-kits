@@ -43,7 +43,7 @@ sbx run ./claude-ollama/ --kit ./claude-safe-mixin ~/my-project
 ```
 
 On its own, the kit seeds no permission mode, so Claude Code's built-in default
-applies: auto mode at the pinned 2.1.308 (Manual before 2.1.283). Without
+applies: auto mode at the pinned 2.1.335 (Manual before 2.1.283). Without
 the mixin's managed policy, permission rules from user and project settings
 also still apply, and bypass mode stays reachable through
 `--dangerously-skip-permissions`. The mixin pins Manual mode on any version.

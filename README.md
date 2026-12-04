@@ -19,7 +19,7 @@ My default starting point — Claude Code in approval mode with my base rules
 and skills, layered onto the published Claude Code workload:
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=claude-safe-mixin" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
@@ -68,7 +68,7 @@ A workload goes first; mixins compose onto it with `--kit`:
 ```console
 $ sbx run ./junie-local ~/my-project
 $ sbx run ./claude-ollama --kit ./claude-safe-mixin ~/my-project
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" \
     ~/my-project
 ```
@@ -95,16 +95,17 @@ From a local clone, use explicit paths (`./kit`, not `kit`, which `sbx`
 would read as an agent name):
 
 ```console
-$ sbx run docker.io/docker/sbx-kit-claude:2.1.296 \
+$ sbx run docker.io/sbx/claude:2.1.335 \
     --kit ./claude-safe-mixin --kit ./base-rules --kit ./base-skills .
 ```
 
 `sbx` builds a local or git kit on first use; there is no separate build
 step.
 
-All kits here use `agent-context@1` for the text they add to the agent's
-instructions. `agent-context@2` exists in the spec, but `sbx` v0.49.1 rejects
-it, and the published workloads declare @1, which can't be combined with @2.
+All kits here use `agent-context@2` with `delivery: inline` for the text they
+add to the agent's instructions, so the body goes straight into the agent's own
+instruction file (`sbx` >= 0.55.0). @1 and @2 cannot be composed, so every kit
+here is on @2.
 
 ## Kit index
 
@@ -119,7 +120,7 @@ it, and the published workloads declare @1, which can't be combined with @2.
 
 | Kit | Requires | What it does |
 |---|---|---|
-| [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered via `agent-context@1` (indexed from `~/.claude/CLAUDE.md`; not in the prompt until the agent opens the file) |
+| [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered inline into `~/.claude/CLAUDE.md` via `agent-context@2` |
 | [`base-skills`](./base-skills) | — | My base agent skills (Claude Code, OpenCode), exposed in the agent's own skill directory |
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
@@ -129,7 +130,7 @@ it, and the published workloads declare @1, which can't be combined with @2.
 | [`sbx`](./sbx) | — | The sbx release (CLI and runtime) from its release tarball, pinned by version |
 
 `claude-safe-mixin` layers onto any workload that already provides `claude`:
-the published `docker.io/docker/sbx-kit-claude` image or this repo's
+the published `docker.io/sbx/claude` image or this repo's
 `claude-ollama`. `claude-ollama` is a workload of its own rather
 than a mixin on the Claude Code workload: composed onto that workload, a
 mixin's allow list merges with the workload's Anthropic hosts, so the sandbox

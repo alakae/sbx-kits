@@ -3,7 +3,7 @@
 # onto any workload that already carries Claude Code. It does not own the
 # launch command, so the base keeps its own entrypoint; the policy still
 # applies because Claude Code's managed settings
-# outrank command-line flags. On the published docker.io/docker/sbx-kit-claude
+# outrank command-line flags. On the published docker.io/sbx/claude
 # image, whose entrypoint is `claude --dangerously-skip-permissions`, the flag
 # is then refused and the session runs in the default (prompting) mode.
 schemaVersion: "3"
@@ -34,14 +34,25 @@ description: >-
 # is refused without a classifier request.
 
 # The policy is only meaningful where Claude Code runs. Any kit providing
-# `claude` satisfies this: the published docker.io/docker/sbx-kit-claude
+# `claude` satisfies this: the published docker.io/sbx/claude
 # image, or this repo's claude-ollama.
 requires: ["claude"]
 
 # No network, credential or hooks: the overlay is the whole kit.
 capabilities:
   # `filename:` is workload-only; a mixin contributes a body to the base's
-  # context file.
-  - type: com.docker.sandbox/agent-context@1
+  # context file. `delivery: inline` puts the body directly into the agent's
+  # instructions (sbx >= 0.55.0).
+  - type: com.docker.sandbox/agent-context@2
     config:
-      contentFile: ./claude-safe-mixin-context.md
+      delivery: inline
+      content: |
+        ## Claude Code: Approval Mode
+
+        This sandbox runs Claude Code in approval mode. A managed policy at
+        `/etc/claude-code/managed-settings.d/claude-safe.json` starts sessions in
+        Manual mode, disables bypass-permissions mode, and leaves auto mode to the
+        user's explicit choice. Permission rules from user and project settings files
+        are ignored, so outside auto mode every tool call that needs permission is
+        shown to the user for approval. Do not try to change the permission mode, add
+        permission rules, or edit that file; ask the user instead.
