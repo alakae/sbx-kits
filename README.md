@@ -19,7 +19,7 @@ My default starting point — Claude Code in approval mode with my base rules
 and skills, layered onto the published Claude Code workload:
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.335 \
+$ sbx run docker.io/sbx/claude:2.1.337 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=claude-safe-mixin" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
@@ -68,7 +68,7 @@ A workload goes first; mixins compose onto it with `--kit`:
 ```console
 $ sbx run ./junie-local ~/my-project
 $ sbx run ./claude-ollama --kit ./claude-safe-mixin ~/my-project
-$ sbx run docker.io/sbx/claude:2.1.335 \
+$ sbx run docker.io/sbx/claude:2.1.337 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" \
     ~/my-project
 ```
@@ -95,7 +95,7 @@ From a local clone, use explicit paths (`./kit`, not `kit`, which `sbx`
 would read as an agent name):
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.335 \
+$ sbx run docker.io/sbx/claude:2.1.337 \
     --kit ./claude-safe-mixin --kit ./base-rules --kit ./base-skills .
 ```
 
