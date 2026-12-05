@@ -9,8 +9,8 @@ ask for it, and makes the managed policy the only source of permission rules.
 ## Usage
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.335 --kit ./claude-safe-mixin .
-$ sbx run docker.io/sbx/claude:2.1.335 \
+$ sbx run docker.io/sbx/claude:2.1.332 --kit ./claude-safe-mixin .
+$ sbx run docker.io/sbx/claude:2.1.332 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=claude-safe-mixin" ~/my-project
 ```
 
