@@ -10,7 +10,7 @@
 # without that frontend still resolves to a real, pinned release this way
 # instead of an empty version.
 # renovate: datasource=pypi depName=ruff
-ARG RUFF_VERSION=0.17.1
+ARG RUFF_VERSION=0.17.6
 # Build stage only (the kit ships the static binary on scratch), so Alpine
 # floats: a pinned `-alpine3.NN` suffix is one Renovate never moves.
 FROM python:3.15-alpine AS build
