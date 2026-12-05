@@ -18,7 +18,7 @@ licenses: [MIT]
 args:
   version:
     # renovate: datasource=pypi depName=ruff
-    default: "0.17.1"
+    default: "0.17.6"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     description: Ruff release to install (a PyPI ruff version)
     buildArg: RUFF_VERSION
