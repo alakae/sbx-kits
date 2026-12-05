@@ -22,14 +22,16 @@ description: Claude Code wired to Ollama Anthropic-compatible API, with configur
 #
 # HOW THE DEFAULT WAS DETERMINED, and how to bump it: Anthropic's installer
 # resolves an omitted target to the `stable` channel, published as a bare
-# version string at `https://downloads.claude.ai/claude-code-releases/stable` —
-# 2.1.335 when this was pinned. Re-read that URL to bump.
+# version string at `https://downloads.claude.ai/claude-code-releases/stable`.
+# Renovate reads that URL (.github/renovate.json5) and opens a PR once it moves
+# past the pin; to bump by hand, re-read it.
 args:
   version:
     # Channel names (`stable`, `latest`) are rejected even though the installer
     # accepts them: the value is expanded into `provides` below, and
     # `claude-ollama@stable` is not a version. The prerelease tail is
     # constrained to what SPEC-v3 §5.2 admits in a version segment.
+    # renovate: datasource=custom.claude-code depName=claude-code
     default: "2.1.335"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'
     description: Claude Code release to install behind the Ollama wrapper

@@ -9,8 +9,11 @@
 # always overrides it with the real build-arg, but a bare `docker build`
 # without that frontend still resolves to a real, pinned release this way
 # instead of an empty version.
+# renovate: datasource=pypi depName=ruff
 ARG RUFF_VERSION=0.17.1
-FROM python:3.15-alpine3.24 AS build
+# Build stage only (the kit ships the static binary on scratch), so Alpine
+# floats: a pinned `-alpine3.NN` suffix is one Renovate never moves.
+FROM python:3.15-alpine AS build
 ARG RUFF_VERSION
 # On Alpine, pip only accepts musllinux wheels, and --only-binary rules out
 # building from the sdist. `provides: ["ruff@…"]` is a claim about content,

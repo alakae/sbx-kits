@@ -34,6 +34,7 @@ ENV JUNIE_SKIP_UPDATE_CHECK=1
 # The Junie build to install; junie-local.yaml's `version` arg drives it.
 # Build-time only: an ARG does not reach the running sandbox, where the
 # shim would otherwise read JUNIE_VERSION too.
+# renovate: datasource=custom.junie depName=junie
 ARG JUNIE_VERSION=3813.10
 RUN curl -fsSL https://junie.jetbrains.com/install.sh | JUNIE_VERSION="${JUNIE_VERSION}" bash
 
