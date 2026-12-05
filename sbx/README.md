@@ -17,7 +17,7 @@ sbx run docker.io/docker/sbx-kit-shell:1.0.0 \
 
 From a local clone, point `--kit` at `./sbx` instead.
 
-Pick a different release with `--kit-arg sbx.version=<x.y.z>` (default `0.51.0`).
+Pick a different release with `--kit-arg sbx.version=<x.y.z>` (default `0.55.0`).
 
 ### Signing in
 
