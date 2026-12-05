@@ -1,0 +1,50 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+displayName: Chrome headless shell (Nix)
+description: Chrome headless shell from nixpkgs, pinned by commit, with real fonts, as a self-contained overlay
+sourceUrl: https://playwright.dev/
+licenses: [BSD-3-Clause]
+
+kind: mixin
+
+# The nixpkgs commit in the companion Dockerfile is the version authority.
+# The version arg does not choose what is installed: it states what the pin
+# must resolve to, and the build fails when the two disagree. A bump is
+# editing the pin and this default together.
+args:
+  version:
+    default: "156.0.8078.4"
+    pattern: '^[0-9]+(\.[0-9]+)*$'
+    description: Browser version the pinned nixpkgs commit must resolve to
+    buildArg: CHROME_VERSION
+
+provides: ["chrome-headless-shell@${{ kit.args.version }}"]
+
+# No network, credentials or hooks: the overlay is the whole kit. The browser
+# and its fonts are in the closure, so nothing is fetched at install or runtime.
+capabilities:
+  # agent-context@1 with an inline body, not @2: sbx v0.49.1 rejects @2 and
+  # the published workloads declare @1, which the spec refuses to compose
+  # with @2.
+  - type: com.docker.sandbox/agent-context@1
+    optional: true
+    config:
+      content: |
+        # Chrome headless shell
+
+        A UI-less Chrome is on PATH as `chrome-headless-shell`
+        (`/usr/local/bin/chrome-headless-shell`). It starts with a fontconfig
+        that carries DejaVu and Liberation, so text renders in real fonts.
+
+        - Screenshot: `chrome-headless-shell --screenshot=out.png
+          --window-size=1280,800 <url>`.
+        - Tools that look for a browser through an environment variable can be
+          pointed at `/usr/local/bin/chrome-headless-shell`.
+        - It runs as is inside a sandbox. Under plain Docker's default seccomp
+          profile a non-root run stops with "No usable sandbox"; add
+          `--no-sandbox` there (the sandbox VM is the isolation boundary).
+        - It is an overlay: the files live under `/nix/store` and are read-only.
+          Nothing is written there; profiles and caches go under the home
+          directory or `/tmp`.
+
+dockerfile: chrome-headless-shell-nix.dockerfile

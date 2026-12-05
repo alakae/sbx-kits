@@ -4,7 +4,8 @@
 // Renovate runs only two managers: the stock Dockerfile one, for the recipes'
 // FROM lines, and the regex custom managers below, for the pins Dependabot
 // cannot parse — the descriptors' `args.<name>.default`, the matching ARG
-// defaults in the recipes, the nixpkgs commit in the nix and devbox flakes,
+// defaults in the recipes, the nixpkgs commit in the nix, devbox and
+// chrome-headless-shell-nix flakes,
 // and the versions the READMEs repeat.
 //
 // A pin in a descriptor or recipe is followed when the line above it carries
@@ -34,8 +35,9 @@
       ],
     },
     {
-      // The nixpkgs commit the inline flakes in nix.dockerfile and
-      // devbox.dockerfile are locked to. The current pin descends from
+      // The nixpkgs commit the inline flakes in nix.dockerfile,
+      // devbox.dockerfile and chrome-headless-shell-nix.dockerfile are
+      // locked to. The current pin descends from
       // nixos-unstable, so that is the branch followed.
       customType: 'regex',
       managerFilePatterns: ['/^[^/]+/[^/]+\\.dockerfile$/'],
@@ -78,6 +80,13 @@
       matchStrings: ['pinned version, default `(?<currentValue>[^`]+)`'],
       depNameTemplate: 'ruff',
       datasourceTemplate: 'pypi',
+    },
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^impeccable-install/README\\.md$/'],
+      matchStrings: ['\\| `version` \\| `(?<currentValue>[^`]+)` \\|'],
+      depNameTemplate: 'impeccable',
+      datasourceTemplate: 'npm',
     },
     {
       customType: 'regex',
@@ -145,7 +154,7 @@
       // nixos-unstable moves daily, so this PR moves with it.
       matchDepNames: ['nixpkgs'],
       prBodyNotes: [
-        ':warning: This moves the nixpkgs pin only. The `nix` and `devbox` builds fail on purpose until the versions it resolves to are carried over, and the failure names them: update `provides` in `nix/nix.yaml` and `devbox/devbox.yaml`, `EXPECTED_NIX_VERSION` and `EXPECTED_DEVBOX_VERSION` in the recipes, and the sample output in both READMEs.',
+        ':warning: This moves the nixpkgs pin only. The `nix`, `devbox` and `chrome-headless-shell-nix` builds fail on purpose until the versions it resolves to are carried over, and the failure names them: update `provides` in `nix/nix.yaml` and `devbox/devbox.yaml`, `EXPECTED_NIX_VERSION` and `EXPECTED_DEVBOX_VERSION` in the recipes, the sample output in both READMEs, and the `version` default in `chrome-headless-shell-nix/chrome-headless-shell-nix.yaml`.',
       ],
     },
   ],

@@ -122,9 +122,11 @@ here is on @2.
 |---|---|---|
 | [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered inline into `~/.claude/CLAUDE.md` via `agent-context@2` |
 | [`base-skills`](./base-skills) | — | My base agent skills (Claude Code, OpenCode), exposed in the agent's own skill directory |
+| [`chrome-headless-shell-nix`](./chrome-headless-shell-nix) | — | A UI-less Chrome (Playwright's headless shell) from nixpkgs, with fonts, for screenshots and URL scans |
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
 | [`devbox`](./devbox) | — | Devbox with its own Nix, pinned by nixpkgs commit; pre-warms an existing `devbox.json` at install |
+| [`impeccable-install`](./impeccable-install) | `chrome-headless-shell` | Installs the Impeccable design skill globally in the agent's home when the sandbox is created; compose it with `chrome-headless-shell-nix` |
 | [`nix`](./nix) | — | Nix in single-user mode, pinned by nixpkgs commit; makes `nix-shell` / `nix shell` available to the agent |
 | [`ruff-lint`](./ruff-lint) | — | Ruff (static binary, any base) plus a shared user-level `ruff.toml` |
 | [`sbx`](./sbx) | — | The sbx release (CLI and runtime) from its release tarball, pinned by version |
@@ -195,10 +197,12 @@ ARG RUFF_VERSION=x.y.z
 Mark both copies, the descriptor's default and the recipe's `ARG`, with the
 same `depName`: they then move in one PR, and the recipe's version check
 proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
-and the config's own regex managers cover the nixpkgs commit of `nix` and
-`devbox` and the versions the READMEs repeat. A nixpkgs PR moves the commit
-only: carry the Nix and Devbox versions it resolves to into `provides` and
-the recipes' `EXPECTED_*` checks, which fail until you do.
+and the config's own regex managers cover the nixpkgs commit of `nix`,
+`devbox` and `chrome-headless-shell-nix` and the versions the READMEs repeat.
+A nixpkgs PR moves the commit only: carry the Nix and Devbox versions it
+resolves to into `provides` and the recipes' `EXPECTED_*` checks, and the
+browser version into `chrome-headless-shell-nix`'s `version` default; the
+builds fail until you do.
 
 ## License
 
