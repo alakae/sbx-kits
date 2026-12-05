@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Installs the sbx release tarball at build time into a scratch overlay.
 # renovate: datasource=github-releases depName=docker/sbx-releases
-ARG SBX_VERSION=0.51.0
+ARG SBX_VERSION=0.55.0
 FROM debian:trixie-slim AS build
 ARG SBX_VERSION
 ARG TARGETARCH
