@@ -1,0 +1,132 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+displayName: Impeccable (install hook)
+description: >-
+  Installs the Impeccable design skill when the sandbox is created (for
+  Claude Code unless told otherwise), global to the agent's home, so
+  nothing is written into the project. The CLI is pinned; the skill is
+  always Impeccable's latest release. Needs the
+  chrome-headless-shell-nix kit for screenshots.
+sourceUrl: https://impeccable.style
+licenses: [Apache-2.0]
+
+kind: mixin
+
+args:
+  # One value drives the `provides` entry and the hook's
+  # `npx impeccable@<version>`, so a bump cannot leave them disagreeing.
+  version:
+    # renovate: datasource=npm depName=impeccable
+    default: "4.11.1"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    description: Impeccable npm CLI release (the skill it installs is always the latest)
+    buildArg: IMPECCABLE_VERSION
+  # Create-phase: chosen when the sandbox is created, expanded into the hook.
+  hooks:
+    default: "on"
+    enum: ["on", "off"]
+    description: >-
+      Install Impeccable's design-detector hooks into the agent's global
+      Claude settings ("off" passes --no-hooks and installs the skill only)
+  # Create-phase: which agent harnesses get the skill. Impeccable supports
+  # several; Claude Code is the default this kit is built around.
+  providers:
+    default: claude
+    pattern: '^[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*$'
+    description: Comma-separated agent harnesses to install the skill for
+  # Create-phase, exported to the agent's environment so Impeccable finds the
+  # browser the chrome-headless-shell kit ships. The key is Impeccable's own.
+  browser:
+    default: /usr/local/bin/chrome-headless-shell
+    pattern: '^/[A-Za-z0-9._/-]+$'
+    description: Browser executable Impeccable uses for screenshots and URL scans
+    env: IMPECCABLE_BROWSER
+
+provides: ["impeccable@${{ kit.args.version }}"]
+
+# Only the browser is required: the screenshot commands cannot work without
+# one, and the chrome-headless-shell-nix kit provides it. The workload is not
+# named, so the kit composes onto any agent that has Node (the claude kit does).
+# Node and npx are deliberately not listed either: `requires` is checked
+# against the whole composition on every base, so naming a tool the hook merely
+# uses would refuse bases that have it anyway. The hook probes for npx and
+# fails with an actionable message instead.
+requires: ["chrome-headless-shell"]
+
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Install the Impeccable skill into the agent's home
+          # Install hooks run as root by default. The skill belongs to the
+          # agent user and lives in its home, so run as uid 1000.
+          user: "1000"
+          # Deny by default: only these names (plus PATH and HOME) reach the
+          # hook. The proxy and CA variables are what npx and the installer's
+          # downloads need to get out through the sandbox boundary.
+          env:
+            - HTTP_PROXY
+            - HTTPS_PROXY
+            - NO_PROXY
+            - http_proxy
+            - https_proxy
+            - no_proxy
+            - SSL_CERT_FILE
+            - NODE_EXTRA_CA_CERTS
+            - NPM_CONFIG_PREFIX
+          command: |
+            set -eu
+            if ! command -v npx >/dev/null 2>&1; then
+              echo "impeccable-install: npx not found. This kit installs Impeccable with npx, so the workload must ship Node (the claude kit does)." >&2
+              exit 1
+            fi
+            # Keep npm's cache out of the agent's home.
+            export NPM_CONFIG_CACHE="${TMPDIR:-/tmp}/impeccable-npm-cache"
+            flags=""
+            if [ "${{ kit.args.hooks }}" = "off" ]; then flags="--no-hooks"; fi
+            # Global scope writes ~/.claude and ~/.impeccable, never the
+            # workspace. A re-run is harmless: the installer reports an
+            # up-to-date install and changes nothing.
+            # `version` pins only this CLI: `install` always fetches the latest
+            # skill bundle from impeccable.style and has no flag to pin it.
+            npx --yes impeccable@${{ kit.args.version }} install -y --providers=${{ kit.args.providers }} --scope=global $flags
+            rm -rf "$NPM_CONFIG_CACHE"
+
+  # Phase-scoped. The install list is exactly the hosts a fresh install
+  # contacts (measured through a logging proxy); it closes before the agent
+  # starts. The roll endpoint is the only thing the skill reaches at runtime.
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - registry.npmjs.org
+          - github.com
+          - release-assets.githubusercontent.com
+          - impeccable.style
+      runtime:
+        allow:
+          - impeccable.style
+
+  # agent-context@2 with an inline body, delivered directly into the agent's
+  # instructions (sbx >= 0.55.0).
+  - type: com.docker.sandbox/agent-context@2
+    optional: true
+    config:
+      delivery: inline
+      content: |
+        # Impeccable
+
+        The Impeccable design skill is installed globally for the agent
+        harnesses chosen at create (Claude Code by default), for Claude Code
+        under `~/.claude/skills/impeccable`, with its engine in `~/.impeccable`.
+        Use `/impeccable` for design work. Nothing is written into the project.
+
+        - Screenshots and URL scans (`impeccable shot <url>`, `impeccable detect
+          <url>`, `impeccable motion-capture ...`) use the headless browser
+          named by `IMPECCABLE_BROWSER`.
+        - Live mode runs a helper that listens on the sandbox's loopback only.
+          To use it from a browser on the host, relay it to a reachable port
+          and publish that port with `sbx port publish`; dev servers must bind
+          `0.0.0.0` or `::` to be published at all.
+        - Design-roll requests go to impeccable.style, the one host the skill
+          may reach at runtime.

@@ -122,9 +122,11 @@ here is on @2.
 |---|---|---|
 | [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered inline into `~/.claude/CLAUDE.md` via `agent-context@2` |
 | [`base-skills`](./base-skills) | — | My base agent skills (Claude Code, OpenCode), exposed in the agent's own skill directory |
+| [`chrome-headless-shell-nix`](./chrome-headless-shell-nix) | — | A UI-less Chrome (Playwright's headless shell) from nixpkgs, with fonts, for screenshots and URL scans |
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
 | [`devbox`](./devbox) | — | Devbox with its own Nix, pinned by nixpkgs commit; pre-warms an existing `devbox.json` at install |
+| [`impeccable-install`](./impeccable-install) | `chrome-headless-shell` | Installs the Impeccable design skill globally in the agent's home when the sandbox is created; compose it with `chrome-headless-shell-nix` |
 | [`nix`](./nix) | — | Nix in single-user mode, pinned by nixpkgs commit; makes `nix-shell` / `nix shell` available to the agent |
 | [`ruff-lint`](./ruff-lint) | — | Ruff (static binary, any base) plus a shared user-level `ruff.toml` |
 | [`sbx`](./sbx) | — | The sbx release (CLI and runtime) from its release tarball, pinned by version |
