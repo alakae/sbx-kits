@@ -173,6 +173,33 @@ base images, upstream installers and new `kit-tck` checks;
 running the kits in a real sandbox need `/dev/kvm`, which GitHub-hosted
 runners don't provide, so both are done by hand.
 
+## Keeping pins current
+
+Renovate ([`.github/renovate.json5`](.github/renovate.json5)) opens the
+version bumps as upstream publishes them; Dependabot keeps the GitHub Actions.
+A pinned version in a descriptor or recipe is followed when the line above it
+names its source:
+
+```yaml
+args:
+  version:
+    # renovate: datasource=pypi depName=ruff
+    default: "x.y.z"
+```
+
+```dockerfile
+# renovate: datasource=pypi depName=ruff
+ARG RUFF_VERSION=x.y.z
+```
+
+Mark both copies, the descriptor's default and the recipe's `ARG`, with the
+same `depName`: they then move in one PR, and the recipe's version check
+proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
+and the config's own regex managers cover the nixpkgs commit of `nix` and
+`devbox` and the versions the READMEs repeat. A nixpkgs PR moves the commit
+only: carry the Nix and Devbox versions it resolves to into `provides` and
+the recipes' `EXPECTED_*` checks, which fail until you do.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE). Directories that carry a `NOTICE.md` contain

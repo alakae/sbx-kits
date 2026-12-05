@@ -9,6 +9,7 @@
 # always overrides it with the real build-arg, but a bare `docker build`
 # without that frontend still resolves to a real, pinned release this way
 # instead of an empty version.
+# renovate: datasource=pypi depName=ruff
 ARG RUFF_VERSION=0.17.1
 FROM python:3.15-alpine3.24 AS build
 ARG RUFF_VERSION

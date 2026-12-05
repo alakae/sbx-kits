@@ -52,8 +52,8 @@ JetBrains' own installer at build time, on your machine. The **image you
 build does** contain JetBrains' proprietary binary, so **never push it to a
 registry**; use is subject to the JetBrains AI Service Terms of Service.
 The shim's self-updater is disabled inside the sandbox. Junie is pinned by
-the kit's `version` argument (Junie's build number, default `3813.10` =
-26.10.20); to update, bump the default in `junie-local.yaml` and
+the kit's `version` argument (Junie's build number, default `3813.10`);
+to update, bump the default in `junie-local.yaml` and
 `junie-local.dockerfile`, or build with `--kit-arg version=<build>`. Builds
 are listed in
 [update-info.jsonl](https://raw.githubusercontent.com/jetbrains-junie/junie/main/update-info.jsonl).
