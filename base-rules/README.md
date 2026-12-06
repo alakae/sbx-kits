@@ -26,13 +26,13 @@ in this repo is on @2 and they all stack.
 ## Usage
 
 ```bash
-sbx run docker.io/sbx/claude:2.1.335 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" ~/project
+sbx run docker.io/sbx/claude:2.1.332 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" ~/project
 ```
 
 Stack with other kits:
 
 ```bash
-sbx run docker.io/sbx/claude:2.1.335 \
+sbx run docker.io/sbx/claude:2.1.332 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-rules" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
     ~/project

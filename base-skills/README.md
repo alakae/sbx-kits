@@ -22,7 +22,7 @@ there's nothing to `.gitignore` and no race with the agent's first session.
 ## Usage
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.335 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" ~/my-project
+$ sbx run docker.io/sbx/claude:2.1.332 --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" ~/my-project
 ```
 
 OpenCode has no v3 workload of its own — Docker publishes it as a mixin
@@ -39,7 +39,7 @@ $ sbx run docker.io/docker/sbx-kit-shell:1.0.0 \
 Stack with other kits:
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.335 \
+$ sbx run docker.io/sbx/claude:2.1.332 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=base-skills" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=ruff-lint" \
     ~/my-project

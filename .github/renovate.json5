@@ -48,12 +48,16 @@
     {
       // The published Claude Code workload in the READMEs' `sbx run`
       // examples. Only `sbx run` lines: "verified with <tag>" notes keep the
-      // tag they were verified with.
+      // tag they were verified with. Docker tags every release (`latest`
+      // included) but has no stable tag, so the tag follows Anthropic's
+      // stable channel, the same dependency as claude-ollama's pin. Docker
+      // skips the odd release (2.1.336 has no tag): if stable lands on one,
+      // the examples name a tag that does not exist, so check the bump PR.
       customType: 'regex',
       managerFilePatterns: ['/(^|/)README\\.md$/'],
       matchStrings: ['sbx run docker\\.io/sbx/claude:(?<currentValue>[0-9][^\\s`]*)'],
-      depNameTemplate: 'docker.io/sbx/claude',
-      datasourceTemplate: 'docker',
+      depNameTemplate: 'claude-code',
+      datasourceTemplate: 'custom.claude-code',
     },
 
     // Defaults the kit READMEs repeat in prose. Each uses the depName and
@@ -128,8 +132,9 @@
       extractVersion: '^v(?<version>.+)$',
     },
     {
-      // claude-ollama's pin and the READMEs' docker.io/sbx/claude tag.
-      matchDepNames: ['claude-code', 'docker.io/sbx/claude'],
+      // claude-ollama's pin and the READMEs' docker.io/sbx/claude tag, both
+      // on the stable channel.
+      matchDepNames: ['claude-code'],
       groupName: 'Claude Code',
     },
     {
