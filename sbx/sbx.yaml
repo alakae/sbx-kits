@@ -67,7 +67,7 @@ capabilities:
           # untested.
           - registry-1.docker.io             # kit pulls
           - auth.docker.io
-          - production.cloudfront.docker.com # blob downloads
+          - production.cloudfront.docker.com  # blob downloads
 
   - type: com.docker.sandbox/credential@1
     optional: true
