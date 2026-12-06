@@ -11,7 +11,7 @@
 # Standalone by design: this overlay owns /nix and /etc/nix/nix.conf.
 # The devbox mixin carries its own Nix the same way and declares a
 # conflict with this kit, so the two are never composed together.
-FROM nixos/nix:2.35.2 AS build
+FROM nixos/nix:2.36.0 AS build
 WORKDIR /src
 # The pinned commit is the version authority for both the Nix binary and
 # the nixpkgs the agent resolves packages from; `provides` in nix.yaml
