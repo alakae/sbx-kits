@@ -9,7 +9,7 @@
 #
 # Standalone by design: this overlay owns /nix and /etc/nix/nix.conf, and
 # devbox.yaml declares a conflict with the nix mixin, which does the same.
-FROM nixos/nix:2.35.2 AS build
+FROM nixos/nix:2.36.0 AS build
 WORKDIR /src
 # The pinned commit is the version authority for devbox and its Nix;
 # `provides` in devbox.yaml reports what it resolves to. Same pin as the
