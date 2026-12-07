@@ -32,7 +32,9 @@ conflict with this kit. If you want devbox, use that kit alone.
 
 ## Bumping
 
-Edit the nixpkgs commit in `nix.dockerfile`, rebuild, and update
+Renovate opens the bumps (see the repository README). By hand: edit the
+nixpkgs commit in `nix.dockerfile` (and the `# nixpkgs: nixos-YY.MM` line above
+it when moving to a new release), rebuild, and update
 `provides` in `nix.yaml` and `EXPECTED_NIX_VERSION` in `nix.dockerfile` (the build
 fails while they disagree with the pin) from `docker run --rm <image>` (it prints the
 Nix version).
@@ -43,7 +45,7 @@ Nix version).
 $ cd nix
 $ docker buildx build . -f nix.yaml --output type=cacheonly   # validate
 $ docker buildx build . -f nix.yaml -t nix-kit:dev --load      # build
-$ docker run --rm nix-kit:dev                                  # nix (Nix) 2.34.8
+$ docker run --rm nix-kit:dev                                  # nix (Nix) 2.34.9
 ```
 
 Smoke test inside a sandbox:

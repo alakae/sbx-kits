@@ -17,7 +17,7 @@ kind: mixin
 
 # The nixpkgs commit in devbox.dockerfile is the version authority; this
 # kit has no version arg.
-provides: ["devbox@0.17.5"]
+provides: ["devbox@0.17.2"]
 
 # Both this kit and the nix mixin own /nix and /etc/nix/nix.conf, and a
 # layer replaces rather than merges them: stacked, the upper overlay's Nix

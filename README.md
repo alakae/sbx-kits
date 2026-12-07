@@ -196,9 +196,12 @@ Mark both copies, the descriptor's default and the recipe's `ARG`, with the
 same `depName`: they then move in one PR, and the recipe's version check
 proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
 and the config's own regex managers cover the nixpkgs commit of `nix` and
-`devbox` and the versions the READMEs repeat. A nixpkgs PR moves the commit
-only: carry the Nix and Devbox versions it resolves to into `provides` and
-the recipes' `EXPECTED_*` checks, which fail until you do.
+`devbox` and the versions the READMEs repeat. The nixpkgs pin follows a
+stable release branch, named in a `# nixpkgs: nixos-YY.MM` comment above the
+commit: Renovate moves the commit along that branch and, when NixOS
+releases, the branch to the next release. A nixpkgs PR moves the pin only:
+carry the Nix and Devbox versions it resolves to into `provides` and the
+recipes' `EXPECTED_*` checks, which fail until you do.
 
 ## License
 

@@ -31,9 +31,11 @@ A version lives in several places that must agree, and the build proves it:
   tool's `--version` matches it, which fails the build on a mismatch
 - the kit's README, which often repeats the default
 
-`nix` and `devbox` pin a nixpkgs commit instead, and check the resolved tool
-versions against `EXPECTED_*_VERSION` in the recipe and `provides` in the
-descriptor.
+`nix` and `devbox` pin a nixpkgs commit instead, from the stable release
+branch named in the `# nixpkgs: nixos-YY.MM` comment directly above it (keep
+the two lines together: the Renovate regex needs both), and check the
+resolved tool versions against `EXPECTED_*_VERSION` in the recipe and
+`provides` in the descriptor.
 
 ## Keep `.github/renovate.json5` in step with every edit
 

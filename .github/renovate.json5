@@ -4,8 +4,8 @@
 // Renovate runs only two managers: the stock Dockerfile one, for the recipes'
 // FROM lines, and the regex custom managers below, for the pins Dependabot
 // cannot parse — the descriptors' `args.<name>.default`, the matching ARG
-// defaults in the recipes, the nixpkgs commit in the nix and devbox flakes,
-// and the versions the READMEs repeat.
+// defaults in the recipes, the nixpkgs commit and release branch in the nix
+// and devbox flakes, and the versions the READMEs repeat.
 //
 // A pin in a descriptor or recipe is followed when the line above it carries
 // a marker; packageName= and versioning= may follow depName=, in that order:
@@ -35,15 +35,27 @@
     },
     {
       // The nixpkgs commit the inline flakes in nix.dockerfile and
-      // devbox.dockerfile are locked to. The current pin descends from
-      // nixos-unstable, so that is the branch followed.
+      // devbox.dockerfile are locked to, and the stable release branch named
+      // in the comment above it:
+      //
+      //   # nixpkgs: nixos-26.11
+      //   inputs.nixpkgs.url = "github:NixOS/nixpkgs/<40-hex commit>";
+      //
+      // One dependency, two kinds of update: a digest update moves the
+      // commit to the branch's newest, a version update moves the branch to
+      // the next release (nixos-27.05) together with that branch's commit.
+      // git-refs lists every branch and tag of nixpkgs; the versioning
+      // keeps only nixos-YY.MM, so nixos-unstable, the -small channels and
+      // the release tags are never proposed.
       customType: 'regex',
       managerFilePatterns: ['/^[^/]+/[^/]+\\.dockerfile$/'],
-      matchStrings: ['github:NixOS/nixpkgs/(?<currentDigest>[0-9a-f]{40})'],
+      matchStrings: [
+        '# nixpkgs: (?<currentValue>nixos-\\d+\\.\\d+)\\s*\\n\\s*inputs\\.nixpkgs\\.url = "github:NixOS/nixpkgs/(?<currentDigest>[0-9a-f]{40})"',
+      ],
       depNameTemplate: 'nixpkgs',
       packageNameTemplate: 'https://github.com/NixOS/nixpkgs',
-      currentValueTemplate: 'nixos-unstable',
       datasourceTemplate: 'git-refs',
+      versioningTemplate: 'regex:^nixos-(?<major>\\d+)\\.(?<minor>\\d+)$',
     },
     {
       // The published Claude Code workload in the READMEs' `sbx run`
@@ -147,10 +159,21 @@
       commitMessageExtra: 'to {{{newVersion}}}',
     },
     {
-      // nixos-unstable moves daily, so this PR moves with it.
+      // Same branch, newer commit: mostly backports and security fixes, so
+      // Nix and Devbox usually resolve to the same versions and CI stays
+      // green. If it goes red, the same carry-over as below applies.
       matchDepNames: ['nixpkgs'],
+      matchUpdateTypes: ['digest'],
       prBodyNotes: [
-        ':warning: This moves the nixpkgs pin only. The `nix` and `devbox` builds fail on purpose until the versions it resolves to are carried over, and the failure names them: update `provides` in `nix/nix.yaml` and `devbox/devbox.yaml`, `EXPECTED_NIX_VERSION` and `EXPECTED_DEVBOX_VERSION` in the recipes, and the sample output in both READMEs.',
+        'This moves the nixpkgs commit along `{{{currentValue}}}`. If the `nix` or `devbox` build fails, the failure names the version the pin now resolves to: carry it into `provides` in `nix/nix.yaml` and `devbox/devbox.yaml`, `EXPECTED_NIX_VERSION` and `EXPECTED_DEVBOX_VERSION` in the recipes, and the sample output in both READMEs.',
+      ],
+    },
+    {
+      // A new NixOS release: expect new Nix and Devbox versions.
+      matchDepNames: ['nixpkgs'],
+      matchUpdateTypes: ['major', 'minor'],
+      prBodyNotes: [
+        ':warning: This moves nixpkgs to the `{{{newValue}}}` release branch. The `nix` and `devbox` builds fail on purpose until the versions it resolves to are carried over, and the failure names them: update `provides` in `nix/nix.yaml` and `devbox/devbox.yaml`, `EXPECTED_NIX_VERSION` and `EXPECTED_DEVBOX_VERSION` in the recipes, and the sample output in both READMEs. Check the release is final: the `nixos-YY.MM` branch can appear before the release announcement.',
       ],
     },
   ],

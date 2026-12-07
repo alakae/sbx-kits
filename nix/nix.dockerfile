@@ -15,10 +15,13 @@ FROM nixos/nix:2.36.0 AS build
 WORKDIR /src
 # The pinned commit is the version authority for both the Nix binary and
 # the nixpkgs the agent resolves packages from; `provides` in nix.yaml
-# reports what it resolves to. Same pin as Docker's gh example.
+# reports what it resolves to. The comment above the URL names the stable
+# release branch the commit comes from: Renovate moves the commit along
+# that branch and the branch on to the next release (.github/renovate.json5).
 COPY <<'EOF' flake.nix
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f";
+  # nixpkgs: nixos-26.05
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
@@ -32,7 +35,7 @@ RUN nix --extra-experimental-features 'nix-command flakes' build .
 # `provides: ["nix@…"]` in nix.yaml is a claim about this content, so the
 # build enforces it: bump EXPECTED_NIX_VERSION together with that line
 # whenever the pin moves, or the build fails here.
-ARG EXPECTED_NIX_VERSION=2.34.8
+ARG EXPECTED_NIX_VERSION=2.34.9
 RUN test "$(./result/bin/nix --version)" = "nix (Nix) ${EXPECTED_NIX_VERSION}" \
  || { echo "pin resolves to $(./result/bin/nix --version), expected ${EXPECTED_NIX_VERSION}: update nix.yaml provides" >&2; exit 1; }
 # The nixpkgs source tree the flake was locked to. Shipping it makes

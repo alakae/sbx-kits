@@ -37,7 +37,9 @@ breaking at runtime.
 
 ## Bumping
 
-Edit the nixpkgs commit in `devbox.dockerfile`, rebuild, and update
+Renovate opens the bumps (see the repository README). By hand: edit the
+nixpkgs commit in `devbox.dockerfile` (and the `# nixpkgs: nixos-YY.MM` line above
+it when moving to a new release), rebuild, and update
 `provides` in `devbox.yaml` and `EXPECTED_DEVBOX_VERSION` in `devbox.dockerfile` (the build
 fails while they disagree with the pin) from `docker run --rm <image>` (it prints the
 devbox version).
@@ -48,7 +50,7 @@ devbox version).
 $ cd devbox
 $ docker buildx build . -f devbox.yaml --output type=cacheonly   # validate
 $ docker buildx build . -f devbox.yaml -t devbox-kit:dev --load   # build
-$ docker run --rm devbox-kit:dev                                  # 0.17.5
+$ docker run --rm devbox-kit:dev                                  # 0.17.2
 ```
 
 Smoke test inside a sandbox:
