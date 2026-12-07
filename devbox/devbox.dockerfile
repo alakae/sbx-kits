@@ -36,7 +36,7 @@ RUN nix --extra-experimental-features 'nix-command flakes' build .#devbox --out-
 # `provides: ["devbox@…"]` in devbox.yaml is a claim about this content, so
 # the build enforces it: bump EXPECTED_DEVBOX_VERSION together with that line
 # whenever the pin moves, or the build fails here.
-ARG EXPECTED_DEVBOX_VERSION=0.17.2
+ARG EXPECTED_DEVBOX_VERSION=0.22.0
 RUN test "$(./devbox/bin/devbox version)" = "${EXPECTED_DEVBOX_VERSION}" \
  || { echo "pin resolves to devbox $(./devbox/bin/devbox version), expected ${EXPECTED_DEVBOX_VERSION}: update devbox.yaml provides" >&2; exit 1; }
 # Registered, not just copied (see nix.dockerfile in the nix mixin).

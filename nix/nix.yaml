@@ -21,7 +21,7 @@ kind: mixin
 # version and the nixpkgs the agent resolves both follow from it, a bump
 # is editing the pin, and this kit has no version arg. Read the value from
 # the overlay's `docker run`, not from memory.
-provides: ["nix@2.34.9"]
+provides: ["nix@2.35.6"]
 
 capabilities:
   - type: com.docker.sandbox/network-policy@2
