@@ -20,8 +20,8 @@ WORKDIR /src
 # that branch and the branch on to the next release (.github/renovate.json5).
 COPY <<'EOF' flake.nix
 {
-  # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  # nixpkgs: nixos-26.11
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
@@ -35,7 +35,7 @@ RUN nix --extra-experimental-features 'nix-command flakes' build .
 # `provides: ["nix@…"]` in nix.yaml is a claim about this content, so the
 # build enforces it: bump EXPECTED_NIX_VERSION together with that line
 # whenever the pin moves, or the build fails here.
-ARG EXPECTED_NIX_VERSION=2.34.9
+ARG EXPECTED_NIX_VERSION=2.35.6
 RUN test "$(./result/bin/nix --version)" = "nix (Nix) ${EXPECTED_NIX_VERSION}" \
  || { echo "pin resolves to $(./result/bin/nix --version), expected ${EXPECTED_NIX_VERSION}: update nix.yaml provides" >&2; exit 1; }
 # The nixpkgs source tree the flake was locked to. Shipping it makes

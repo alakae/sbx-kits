@@ -45,7 +45,7 @@ Nix version).
 $ cd nix
 $ docker buildx build . -f nix.yaml --output type=cacheonly   # validate
 $ docker buildx build . -f nix.yaml -t nix-kit:dev --load      # build
-$ docker run --rm nix-kit:dev                                  # nix (Nix) 2.34.9
+$ docker run --rm nix-kit:dev                                  # nix (Nix) 2.35.6
 ```
 
 Smoke test inside a sandbox:

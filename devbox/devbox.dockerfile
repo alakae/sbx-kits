@@ -16,8 +16,8 @@ WORKDIR /src
 # branch comment as the nix mixin (see nix.dockerfile there).
 COPY <<'EOF' flake.nix
 {
-  # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  # nixpkgs: nixos-26.11
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
@@ -36,7 +36,7 @@ RUN nix --extra-experimental-features 'nix-command flakes' build .#devbox --out-
 # `provides: ["devbox@…"]` in devbox.yaml is a claim about this content, so
 # the build enforces it: bump EXPECTED_DEVBOX_VERSION together with that line
 # whenever the pin moves, or the build fails here.
-ARG EXPECTED_DEVBOX_VERSION=0.17.2
+ARG EXPECTED_DEVBOX_VERSION=0.22.0
 RUN test "$(./devbox/bin/devbox version)" = "${EXPECTED_DEVBOX_VERSION}" \
  || { echo "pin resolves to devbox $(./devbox/bin/devbox version), expected ${EXPECTED_DEVBOX_VERSION}: update devbox.yaml provides" >&2; exit 1; }
 # Registered, not just copied (see nix.dockerfile in the nix mixin).

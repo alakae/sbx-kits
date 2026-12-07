@@ -50,7 +50,7 @@ devbox version).
 $ cd devbox
 $ docker buildx build . -f devbox.yaml --output type=cacheonly   # validate
 $ docker buildx build . -f devbox.yaml -t devbox-kit:dev --load   # build
-$ docker run --rm devbox-kit:dev                                  # 0.17.2
+$ docker run --rm devbox-kit:dev                                  # 0.22.0
 ```
 
 Smoke test inside a sandbox:
