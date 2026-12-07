@@ -16,8 +16,8 @@ WORKDIR /src
 # branch comment as the nix mixin (see nix.dockerfile there).
 COPY <<'EOF' flake.nix
 {
-  # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  # nixpkgs: nixos-26.11
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
