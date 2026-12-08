@@ -16,7 +16,7 @@ description: >-
 args:
   version:
     # renovate: datasource=custom.junie depName=junie
-    default: "3813.10"
+    default: "4289.3"
     pattern: '^[0-9]+\.[0-9]+$'
     description: Junie build to install (the number in parentheses in `junie --version`)
     buildArg: JUNIE_VERSION

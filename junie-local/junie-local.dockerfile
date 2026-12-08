@@ -35,7 +35,7 @@ ENV JUNIE_SKIP_UPDATE_CHECK=1
 # Build-time only: an ARG does not reach the running sandbox, where the
 # shim would otherwise read JUNIE_VERSION too.
 # renovate: datasource=custom.junie depName=junie
-ARG JUNIE_VERSION=3813.10
+ARG JUNIE_VERSION=4289.3
 RUN curl -fsSL https://junie.jetbrains.com/install.sh | JUNIE_VERSION="${JUNIE_VERSION}" bash
 
 # Fail the build rather than the sandbox if the install did not take, or took
