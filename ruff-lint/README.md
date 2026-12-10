@@ -17,7 +17,7 @@ used: its aarch64 binary aborts with "Unsupported system page size" on the
 
 ## What it adds
 
-- `ruff` CLI (pinned version, default `0.17.6`; override with
+- `ruff` CLI (pinned version, default `0.17.7`; override with
   `--kit-arg ruff-lint.version=<x.y.z>`) available on `PATH`
 - `~/.config/ruff/ruff.toml` with a shared line-length and lint selection,
   used only when the project has no Ruff config of its own
