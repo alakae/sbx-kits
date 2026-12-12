@@ -13,7 +13,7 @@ args:
   # Drives both `provides` and the hook's `npx impeccable@<version>`.
   version:
     # renovate: datasource=npm depName=impeccable
-    default: "4.11.1"
+    default: "4.13.11"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     description: Impeccable npm CLI release (the skill it installs is always the latest)
     buildArg: IMPECCABLE_VERSION
