@@ -20,7 +20,7 @@ Create-phase args are passed with `--kit-arg impeccable-install.<arg>=value`:
 
 | Arg | Default | Meaning |
 |---|---|---|
-| `version` | `4.11.1` | Impeccable npm CLI release (build phase) |
+| `version` | `4.13.11` | Impeccable npm CLI release (build phase) |
 | `hooks` | `on` | `off` passes `--no-hooks`: skill and agents only |
 | `providers` | `claude` | Comma-separated harnesses to install for |
 | `browser` | `/usr/local/bin/chrome-headless-shell` | Exported as `IMPECCABLE_BROWSER` |
