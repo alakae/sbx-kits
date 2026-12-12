@@ -122,6 +122,7 @@ here is on @2.
 |---|---|---|
 | [`base-rules`](./base-rules) | — | My base Claude Code rules, delivered inline into `~/.claude/CLAUDE.md` via `agent-context@2` |
 | [`base-skills`](./base-skills) | — | My base agent skills (Claude Code, OpenCode), exposed in the agent's own skill directory |
+| [`chrome-headless-shell`](./chrome-headless-shell) | — | A UI-less Chrome (Playwright's headless shell) from nixpkgs, with fonts, for screenshots and URL scans |
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
 | [`devbox`](./devbox) | — | Devbox with its own Nix, pinned by nixpkgs commit; pre-warms an existing `devbox.json` at install |
@@ -195,13 +196,15 @@ ARG RUFF_VERSION=x.y.z
 Mark both copies, the descriptor's default and the recipe's `ARG`, with the
 same `depName`: they then move in one PR, and the recipe's version check
 proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
-and the config's own regex managers cover the nixpkgs commit of `nix` and
-`devbox` and the versions the READMEs repeat. The nixpkgs pin follows a
+and the config's own regex managers cover the nixpkgs commit of `nix`,
+`devbox` and `chrome-headless-shell` and the versions the READMEs repeat. The nixpkgs pin follows a
 stable release branch, named in a `# nixpkgs: nixos-YY.MM` comment above the
 commit: Renovate moves the commit along that branch and, when NixOS
 releases, the branch to the next release. A nixpkgs PR moves the pin only:
 carry the Nix and Devbox versions it resolves to into `provides` and the
-recipes' `EXPECTED_*` checks, which fail until you do.
+recipes' `EXPECTED_*` checks, and the browser version into
+`chrome-headless-shell`'s `version` default and the matching `ARG` default
+in its recipe, which fail until you do.
 
 ## License
 
