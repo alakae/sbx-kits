@@ -99,6 +99,13 @@
     },
     {
       customType: 'regex',
+      managerFilePatterns: ['/^impeccable-install/README\\.md$/'],
+      matchStrings: ['\\| `version` \\| `(?<currentValue>[^`]+)` \\|'],
+      depNameTemplate: 'impeccable',
+      datasourceTemplate: 'npm',
+    },
+    {
+      customType: 'regex',
       managerFilePatterns: ['/^sbx/README\\.md$/'],
       matchStrings: ['\\(default `(?<currentValue>[^`]+)`\\)'],
       depNameTemplate: 'docker/sbx-releases',

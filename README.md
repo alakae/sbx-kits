@@ -126,6 +126,7 @@ here is on @2.
 | [`claude-safe-mixin`](./claude-safe-mixin) | `claude` | Claude Code in approval mode (managed policy): starts in Manual mode, no bypass mode, auto mode only when you pick it, only managed permission rules count, no Remote Control at startup |
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
 | [`devbox`](./devbox) | — | Devbox with its own Nix, pinned by nixpkgs commit; pre-warms an existing `devbox.json` at install |
+| [`impeccable-install`](./impeccable-install) | `chrome-headless-shell`, `node` | Installs the Impeccable design skill globally in the agent's home when the sandbox is created; compose it with `chrome-headless-shell` and `node` |
 | [`nix`](./nix) | — | Nix in single-user mode, pinned by nixpkgs commit; makes `nix-shell` / `nix shell` available to the agent |
 | [`node`](./node) | — | Node.js with npm and npx from nixpkgs (same pin as `chrome-headless-shell`), as a self-contained overlay |
 | [`ruff-lint`](./ruff-lint) | — | Ruff (static binary, any base) plus a shared user-level `ruff.toml` |
