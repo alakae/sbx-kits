@@ -1,0 +1,38 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+displayName: Node.js (Nix)
+description: Node.js with npm and npx from nixpkgs, pinned by commit, as a self-contained overlay
+sourceUrl: https://nodejs.org/
+licenses: [MIT]
+
+kind: mixin
+
+# The nixpkgs commit in node.dockerfile decides what is installed. This arg
+# states what it must resolve to, and the build fails when they disagree.
+args:
+  version:
+    default: "24.22.3"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    description: Node.js version the pinned nixpkgs commit must resolve to
+    buildArg: NODE_VERSION
+
+provides: ["node@${{ kit.args.version }}"]
+
+# The nix and devbox kits own /nix, and this overlay would re-root it.
+conflicts: ["nix", "devbox"]
+
+# No network, credentials or hooks: Node is in the overlay.
+capabilities:
+  - type: com.docker.sandbox/agent-context@2
+    optional: true
+    config:
+      delivery: inline
+      content: |
+        # Node.js
+
+        `node`, `npm` and `npx` are on PATH.
+
+        - `/nix/store` is read-only. `npm install` and `npx <pkg>` work;
+          `npm install -g` fails unless `NPM_CONFIG_PREFIX` points into the
+          home directory and its `bin` is on PATH.
+        - Packages come from `registry.npmjs.org`, which the user must allow.
