@@ -23,8 +23,8 @@ WORKDIR /src
 # the headless shell out of the link farm without building the farm.
 COPY <<'EOF' flake.nix
 {
-  # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  # nixpkgs: nixos-26.11
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/66c57d8321982360dbdfea29dc7815778ae28b97";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
