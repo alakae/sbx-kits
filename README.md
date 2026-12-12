@@ -127,6 +127,7 @@ here is on @2.
 | [`cloudscale-api`](./cloudscale-api) | — | Access to `api.cloudscale.ch` with Bearer token injection |
 | [`devbox`](./devbox) | — | Devbox with its own Nix, pinned by nixpkgs commit; pre-warms an existing `devbox.json` at install |
 | [`nix`](./nix) | — | Nix in single-user mode, pinned by nixpkgs commit; makes `nix-shell` / `nix shell` available to the agent |
+| [`node`](./node) | — | Node.js with npm and npx from nixpkgs (same pin as `chrome-headless-shell`), as a self-contained overlay |
 | [`ruff-lint`](./ruff-lint) | — | Ruff (static binary, any base) plus a shared user-level `ruff.toml` |
 | [`sbx`](./sbx) | — | The sbx release (CLI and runtime) from its release tarball, pinned by version |
 
@@ -197,14 +198,14 @@ Mark both copies, the descriptor's default and the recipe's `ARG`, with the
 same `depName`: they then move in one PR, and the recipe's version check
 proves the bump in CI. The stock Dockerfile manager follows the `FROM` lines,
 and the config's own regex managers cover the nixpkgs commit of `nix`,
-`devbox` and `chrome-headless-shell` and the versions the READMEs repeat. The nixpkgs pin follows a
+`devbox`, `chrome-headless-shell` and `node` and the versions the READMEs repeat. The nixpkgs pin follows a
 stable release branch, named in a `# nixpkgs: nixos-YY.MM` comment above the
 commit: Renovate moves the commit along that branch and, when NixOS
 releases, the branch to the next release. A nixpkgs PR moves the pin only:
 carry the Nix and Devbox versions it resolves to into `provides` and the
 recipes' `EXPECTED_*` checks, and the browser version into
-`chrome-headless-shell`'s `version` default and the matching `ARG` default
-in its recipe, which fail until you do.
+`chrome-headless-shell`'s `version` default and the Node version into
+`node`'s, and the matching `ARG` defaults in their recipes, which fail until you do.
 
 ## License
 
