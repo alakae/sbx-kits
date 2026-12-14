@@ -9,7 +9,7 @@
 # Nothing is built locally: `pkgs.nodejs` is a join we would have to build,
 # so the recipe takes the outputs of `nodejs-slim` (node, npm, corepack) from
 # the binary cache and links them itself.
-FROM --platform=$BUILDPLATFORM nixos/nix:2.36.0 AS build
+FROM --platform=$BUILDPLATFORM nixos/nix:2.36.1 AS build
 ARG TARGETARCH
 # The version the descriptor claims. The build fails if the pin resolves to
 # another.
