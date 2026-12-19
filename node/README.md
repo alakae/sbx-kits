@@ -8,7 +8,7 @@ commit pins it, the same one as
 ## Usage
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.332 \
+$ sbx run docker.io/sbx/claude:2.1.352 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=node" \
     ~/my-project
 ```
