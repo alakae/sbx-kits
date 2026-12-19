@@ -9,7 +9,7 @@ the project. It needs a browser and Node, so compose it with
 ## Usage
 
 ```console
-$ sbx run docker.io/sbx/claude:2.1.332 \
+$ sbx run docker.io/sbx/claude:2.1.352 \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=chrome-headless-shell" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=node" \
     --kit "git+https://github.com/alakae/sbx-kits.git#dir=impeccable-install" \
