@@ -24,7 +24,7 @@ WORKDIR /src
 COPY <<'EOF' flake.nix
 {
   # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/048a61b1bf7f1d58f3103da0f7f4b2da8e5c261c";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
