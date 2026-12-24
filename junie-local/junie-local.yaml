@@ -1,11 +1,11 @@
 # syntax=docker/sandbox-kit:3
 schemaVersion: "3"
 kind: workload
-displayName: Junie Local (MLX)
+displayName: Junie Local (Qwen4)
 description: >-
-  Junie wired to the junie-mlx-vlm engine running on the host. Junie is baked
-  into the image at build time, so no cloud model provider is reachable and
-  nothing is fetched at sandbox creation.
+  Junie wired to the Junie Local engine running on the host, serving Qwen4.
+  Junie is baked into the image at build time, so no cloud model provider is
+  reachable and nothing is fetched at sandbox creation.
 
 # Junie is pinned. The installer takes JUNIE_VERSION (Junie's build number, the
 # one in parentheses in `junie --version`), so one arg drives both the install
@@ -80,21 +80,25 @@ capabilities:
         # Inside the sandbox `localhost` is the sandbox itself, so the profile
         # names host.docker.internal; the proxy turns that back into the host's
         # localhost:19239, which is what the policy above allows.
-        - path: /home/agent/.junie/models/local-qwen3.6-27b-4bit.json
+        - path: /home/agent/.junie/models/local-qwen4-35b-a3b-ud-q3-k-xl-splash.json
           mode: "0600"
           description: Junie custom-model profile pointing at the host engine
           content: |
             {
-              "displayName": "Qwen 3.6",
+              "displayName": "Qwen4 35B A3B (Splash)",
               "providerName": "Local",
-              "id": "Qwen3.6-27B-MLX-4bit",
+              "id": "Qwen4-35B-A3B-UD-Q3_K_XL-Splash",
               "baseUrl": "http://host.docker.internal:19239/v1/chat/completions",
               "apiType": "OpenAICompletion",
               "apiKey": "proxy-managed",
-              "temperature": 0.6,
-              "maxContextLength": 150000,
+              "maxContextLength": 240000,
+              "temperature": 1.0,
               "extraBody": {
-                "enable_thinking": false
+                "enable_thinking": true,
+                "reasoning_effort": "low",
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0
               }
             }
 
