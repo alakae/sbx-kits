@@ -73,7 +73,7 @@ token never enters the sandbox: Junie's profile carries the placeholder
 ## Updating
 
 - **Junie** is pinned by the kit's `version` arg (Junie's
-  build number, default `4289.5`). Bump it in `junie-local.yaml` and
+  build number, default `4327.12`). Bump it in `junie-local.yaml` and
   `junie-local.dockerfile`, or build with `--kit-arg version=<build>`.
   Builds are listed in
   [update-info.jsonl](https://raw.githubusercontent.com/jetbrains-junie/junie/main/update-info.jsonl).
