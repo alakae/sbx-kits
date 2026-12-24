@@ -1,76 +1,45 @@
 # junie-local
 
 [Junie](https://junie.jetbrains.com/) in an `sbx` microVM, wired to the
-`junie-mlx-vlm` engine running on the host — the one JetBrains installs as
-[Junie Local](https://junie.jetbrains.com/local).
+[Junie Local](https://junie.jetbrains.com/local) engine on the host
+(Qwen4 35B A3B). Junie is baked into the image, so nothing is fetched at
+sandbox creation, and the only host the kit allows is the engine
+(`localhost:19239`).
 
-Junie is baked into the image at build time, so the sandbox fetches nothing at
-creation and exactly one host is reachable from inside it:
+## Requirements
 
-```yaml
-- type: com.docker.sandbox/network-policy@1
-  config:
-    runtime:
-      allow:
-        - localhost:19239   # the host's loopback; see "How it reaches the host"
-```
+- macOS 26+, Apple M4 or newer, 40 GB unified memory or more
+- sbx v0.56.0 or newer
+- The Junie Local engine on the host. Install the runner only; the Junie CLI
+  runs inside the sandbox. The installer's default model on macOS is the one
+  this kit uses.
 
-No cloud model provider, no package registry, no git forge — under a
-deny-all default network policy.
+  ```console
+  curl -fsSL https://raw.githubusercontent.com/jetbrains-junie/junie/main/local/install.sh | bash
+  ~/.local/share/junie-local/current/serverctl.sh status
+  ```
 
-## Prerequisites
+## Setup (once)
 
-[Junie Local](https://junie.jetbrains.com/local) installed and serving on the
-host. This is the model runner only — install *just* that, not the Junie CLI:
-the CLI already runs inside the sandbox, baked into the image at build time.
-
-```console
-curl -fsSL https://raw.githubusercontent.com/jetbrains-junie/junie/main/local/install.sh | bash
-```
-
-The documented entry point, `junie.jetbrains.com/install.sh --local-model`,
-always installs the CLI alongside the runner. The URL above is what that
-installer runs internally for the runner-only path (its `LOCAL_MODEL_URL`
-variable).
+Store the engine's bearer token under the service name `junie-local`:
 
 ```console
-~/.local/share/junie-local/current/serverctl.sh status
+plutil -extract api_key raw -o - ~/.local/share/junie-local/server-config.json | sbx secret set junie-local
 ```
 
-Requires macOS 26+, Apple M5 or newer, 40 GB RAM (60 GB recommended).
-
-The kit needs sbx v0.45.0 or newer.
-
-## Bake the image
-
-`sbx run ./junie-local` builds the image from
-[`junie-local.dockerfile`](./junie-local.dockerfile) on your machine the first
-time, and again whenever the recipe changes.
-
-This repo redistributes nothing — the recipe only fetches Junie from
-JetBrains' own installer at build time, on your machine. The **image you
-build does** contain JetBrains' proprietary binary, so **never push it to a
-registry**; use is subject to the JetBrains AI Service Terms of Service.
-The shim's self-updater is disabled inside the sandbox. Junie is pinned by
-the kit's `version` argument (Junie's build number, default `4289.5`);
-to update, bump the default in `junie-local.yaml` and
-`junie-local.dockerfile`, or build with `--kit-arg version=<build>`. Builds
-are listed in
-[update-info.jsonl](https://raw.githubusercontent.com/jetbrains-junie/junie/main/update-info.jsonl).
-
-## Run
-
-Store the engine's bearer token in `sbx`'s secret store — this is the
-service name (`junie-local`), not the `apiKey.name` env var:
+The engine speaks plain HTTP, and by default `sbx` injects credentials into
+HTTPS requests only. Allow it for the host's loopback:
 
 ```console
-sbx secret set junie-local
-Enter secret: <paste the value of .api_key from ~/.local/share/junie-local/server-config.json>
+sbx settings set secret.allowPlaintextHTTP localhost
 ```
 
-Then approve this kit's use of it. `sbx` asks the first time you run the kit
-interactively; for `--detach`, scripts or CI, write the binding yourself in
-`~/.config/sbx/credentials.yaml` (merge it into the file if one exists):
+`localhost` covers only `localhost` and `host.docker.internal`; don't use
+`all`. Without this setting, requests reach the engine without a token and
+fail with 401.
+
+`sbx` asks you to approve the binding on the first interactive run. For
+`--detach`, scripts or CI, add it to `~/.config/sbx/credentials.yaml`:
 
 ```yaml
 bindings:
@@ -79,53 +48,58 @@ bindings:
       domains: ["localhost:19239"]
 ```
 
-Without a binding `sbx` starts the sandbox anyway, prints `no binding
-authorizes junie-local — the credential was not injected`, and every request
-to the engine fails authentication.
-
-Then start the sandbox:
+## Run
 
 ```console
 sbx run ./junie-local ~/my-project
 ```
 
-The token stays on the host. The kit declares it as a proxy-managed credential,
-so the sandbox proxy injects `Authorization: Bearer …` on requests to the engine
-and the container never sees the value.
+The first run builds the image on your machine; it rebuilds when the recipe
+changes. The image contains JetBrains' proprietary binary: **never push it to
+a registry**. Use is subject to the JetBrains AI Service Terms of Service.
 
 ## How it reaches the host
 
-The engine binds `127.0.0.1:19239` and stays there. Inside the sandbox
-`localhost` is the sandbox itself, so Junie's model profile points at
-`http://host.docker.internal:19239/v1/chat/completions`. The sandbox proxy
-forwards `host.docker.internal` to the host's `localhost`, and it applies the
-network policy and credential injection to the **rewritten** address. So the
-allow entry and the credential's inject domain both name `localhost:19239`;
-with `host.docker.internal:19239` there, requests are held as "Approval
-required for localhost:19239" and the token is never injected (verified with
-sbx v0.49.1).
+The engine listens on `127.0.0.1:19239`. Inside the sandbox `localhost` is
+the sandbox itself, so Junie's profile points at
+`http://host.docker.internal:19239`. The proxy rewrites that to the host's
+`localhost:19239` and applies the network policy and credential injection to
+the rewritten address, so the allow entry and the inject domain both name
+`localhost:19239` (verified with sbx v0.49.1 and v0.57.0). The port stays in
+the rule so only the engine is reachable, not every port on the host. The
+token never enters the sandbox: Junie's profile carries the placeholder
+`proxy-managed`.
 
-Nothing on the host needs reconfiguring, and the engine is never exposed beyond
-loopback.
+## Updating
 
-The kit's instructions go to `~/.junie/AGENTS.md` inside the sandbox, which
-is where Junie reads user-level guidelines; a project's own `AGENTS.md` or
-`.junie/guidelines.md` still applies on top.
+- **Junie** is pinned by the kit's `version` arg (Junie's
+  build number, default `4289.5`). Bump it in `junie-local.yaml` and
+  `junie-local.dockerfile`, or build with `--kit-arg version=<build>`.
+  Builds are listed in
+  [update-info.jsonl](https://raw.githubusercontent.com/jetbrains-junie/junie/main/update-info.jsonl).
+- **Model:** the profile in `junie-local.yaml` (its `id` must be listed by
+  `serverctl.sh models`) and `--model custom:<profile>` in the
+  `ENTRYPOINT` of `junie-local.dockerfile`. Keep `maxContextLength` at or
+  below the engine's `max_context_length`.
+- 
+## Troubleshooting
 
-## Verify
+Inside the sandbox:
 
 ```console
-$ docker buildx build ./junie-local -f ./junie-local/junie-local.yaml --output type=cacheonly
-$ sbx kit inspect  ./junie-local
+curl -s -o /dev/null -w '%{http_code}\n' http://host.docker.internal:19239/v1/models
 ```
 
-Smoke test inside a sandbox:
+On the host, with the key from the file:
 
 ```console
-> say hi
+curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $(plutil -extract api_key raw -o - ~/.local/share/junie-local/server-config.json)" http://127.0.0.1:19239/v1/models
 ```
 
-A response from the local engine (no cloud provider is reachable to answer
-instead) confirms the image, credential injection, and network policy are
-all wired correctly. `sbx policy log <sandbox>` under a `deny-all` policy is
-the fastest way to see exactly what got through if it doesn't.
+- **200 in the sandbox:** everything is wired.
+- **401 in the sandbox, 200 on the host:** no token was injected. Check
+  `secret.allowPlaintextHTTP` and the binding, or re-run `sbx secret set`.
+- **401 on the host:** the running engine has a different key than the file.
+  Restart it.
+- **Anything else:** is the engine running? It doesn't start by itself after
+  a reboot: `serverctl.sh start`. Blocked requests show in `sbx policy log`.

@@ -114,7 +114,7 @@ here is on @2.
 | Kit | What it is |
 |---|---|
 | [`claude-ollama`](./claude-ollama) | Claude Code routed to a local Ollama instance on the host; grants no Anthropic host. Also provides `claude`, so `claude-safe-mixin` composes onto it |
-| [`junie-local`](./junie-local) | Junie CLI wired to the Junie Local MLX engine on the host, baked into the image |
+| [`junie-local`](./junie-local) | Junie CLI wired to the Junie Local engine on the host |
 
 ### Standalone mixins
 

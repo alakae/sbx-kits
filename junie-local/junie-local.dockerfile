@@ -48,4 +48,4 @@ RUN junie --version | tee /tmp/junie-version \
 # The launch command lives in the image config; the descriptor carries none.
 # Declaring ENTRYPOINT also clears the base's inherited CMD (`bash`), so the
 # launch is exactly this argv.
-ENTRYPOINT ["junie", "--model", "custom:local-qwen3.6-27b-4bit"]
+ENTRYPOINT ["junie", "--model", "custom:local-qwen4-35b-a3b-ud-q3-k-xl-splash"]
