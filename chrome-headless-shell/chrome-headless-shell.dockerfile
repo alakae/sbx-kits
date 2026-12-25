@@ -9,7 +9,7 @@
 # Nothing is built locally: a derivation of our own (makeFontsConf, Playwright's
 # `browsers` link farm) would have to be built on the target architecture, so
 # the launcher and fonts config are plain text written from store paths.
-FROM --platform=$BUILDPLATFORM nixos/nix:2.36.0 AS build
+FROM --platform=$BUILDPLATFORM nixos/nix:2.36.1 AS build
 ARG TARGETARCH
 # The version the descriptor claims. The build fails if the pin resolves to
 # another.
