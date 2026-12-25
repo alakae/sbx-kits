@@ -13,7 +13,7 @@ FROM --platform=$BUILDPLATFORM nixos/nix:2.36.0 AS build
 ARG TARGETARCH
 # The version the descriptor claims. The build fails if the pin resolves to
 # another.
-ARG CHROME_VERSION=147.0.7727.15
+ARG CHROME_VERSION=159.0.8154.6
 WORKDIR /src
 # The pinned commit in the input URL is the version authority, and the
 # descriptor's `provides` reports what it resolves to. Pin a full commit
