@@ -13,7 +13,7 @@ FROM --platform=$BUILDPLATFORM nixos/nix:2.36.0 AS build
 ARG TARGETARCH
 # The version the descriptor claims. The build fails if the pin resolves to
 # another.
-ARG CHROME_VERSION=147.0.7727.15
+ARG CHROME_VERSION=159.0.8154.6
 WORKDIR /src
 # The pinned commit in the input URL is the version authority, and the
 # descriptor's `provides` reports what it resolves to. Pin a full commit
@@ -23,8 +23,8 @@ WORKDIR /src
 # the headless shell out of the link farm without building the farm.
 COPY <<'EOF' flake.nix
 {
-  # nixpkgs: nixos-26.05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/7a98f30aef22de7028ea4e3d97e517b3f1c38302";
+  # nixpkgs: nixos-26.11
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/a70507a5bf7d2cf17e49402ec3da4471a4d2867d";
   outputs = { self, nixpkgs }:
     let
       forAll = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
